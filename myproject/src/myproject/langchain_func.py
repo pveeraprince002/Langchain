@@ -49,12 +49,10 @@ class LLMMessageSystem:
 
     ## in this function going to values from Human 
     ## In this function we are going to pass list of message in which included (System Message, Human Message)
-    def chatModel_promptTemplate(): 
-        pass 
+    def chatModel_promptTemplate(self,prompt): 
+        response = self.llm.invoke(prompt)
+        print(response.content)
 
-######################################## Main Function Starts
-######################################## Main Function Starts
-######################################## Main Function Starts
 ######################################## Main Function Starts
 ######################################## Main Function Starts
 ######################################## Main Function Starts
@@ -68,11 +66,18 @@ if __name__ == "__main__":
     #chatModel() 
 
     #passing human and system message to LLM 
-    message = [
-        # system message means, how AI should behave (in this scenario mention Teacher so LLM going to behave like that)" 
-        SystemMessage(content="you are a best teacher, answer simply"),
-        #Human message is going to get actual question from the user 
-        HumanMessage(content="What is langchain?")
-    ]
+    #message = [
+    #    # system message means, how AI should behave (in this scenario mention Teacher so LLM going to behave like that)" 
+    #    SystemMessage(content="you are a best teacher, answer simply"),
+    #    #Human message is going to get actual question from the user 
+    #    HumanMessage(content="What is langchain?")
+    #]
 
-    chatApi.chatModel_userPrompt(message)
+    #chatApi.chatModel_userPrompt(message)
+
+    ##Passing message to LLM using prompt template 
+    dynamicPrompt = PromptTemplate.from_template("i need to know who is the ceo of {org}")
+    final_prompt = dynamicPrompt.invoke({"org":"Google"})
+    print("FINAL PROMPT : ", final_prompt)
+    chatApi.chatModel_promptTemplate(final_prompt)
+    
