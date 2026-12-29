@@ -43,11 +43,12 @@ def chatModel_userPrompt(humanmsg:list):
     response = llm.invoke(humanmsg)
     print(response.content)
 
-
-
-
-
-
+######################################## Main Function Starts
+######################################## Main Function Starts
+######################################## Main Function Starts
+######################################## Main Function Starts
+######################################## Main Function Starts
+######################################## Main Function Starts
 
 if __name__ == "__main__": 
     #Calling the initial function 
@@ -55,7 +56,9 @@ if __name__ == "__main__":
 
     #passing human and system message to LLM 
     message = [
+        # system message means, how AI should behave (in this scenario mention Teacher so LLM going to behave like that)" 
         SystemMessage(content="you are a best teacher, answer simply"),
+        #Human message is going to get actual question from the user 
         HumanMessage(content="What is langchain?")
     ]
 
